@@ -1,6 +1,6 @@
 /*
  * Design notes
- * - Black and white only, with greys for secondary text and panels.
+ * - Cool slate greys with one icy blue accent. No pure black, no gradients.
  * - Floating nav, panels with large radii, a light Century-style serif for headings.
  * - Fonts are self-hosted in fonts/ (no requests to Google Fonts).
  * - Light/dark follow the OS; the toggle overrides via [data-theme].
@@ -11,24 +11,24 @@
 @font-face { font-family: "Roboto"; src: url("fonts/Roboto-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
 
 :root {
-  --bg: #ffffff;
-  --bg-elev: #f4f4f4;
-  --text: #000000;
-  --text-2: #444444;
-  --text-3: #666666;
-  --line: rgba(0, 0, 0, 0.14);
-  --link: #000000;
-  --tag-bg: rgba(0, 0, 0, 0.07);
-  --nav-bg: rgba(255, 255, 255, 0.82);
-  --btn-bg: #000000;
+  --bg: #f3f7fa;
+  --bg-elev: #ffffff;
+  --text: #1b2530;
+  --text-2: #44525f;
+  --text-3: #5d6c7a;
+  --line: rgba(27, 37, 48, 0.14);
+  --link: #0b6480;
+  --tag-bg: rgba(27, 60, 85, 0.08);
+  --nav-bg: rgba(243, 247, 250, 0.84);
+  --btn-bg: #1b2530;
   --btn-text: #ffffff;
-  --btn-hover: #333333;
+  --btn-hover: #0b6480;
 
   /* Galton board */
-  --ball: #000000;
-  --bar: #d0d0d0;
-  --peg: #999999;
-  --curve: #000000;
+  --ball: #0e86a8;
+  --bar: #c9d8e3;
+  --peg: #9fb0be;
+  --curve: #1b2530;
 
   --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px;
   --s6: 32px; --s7: 48px; --s8: 64px; --s9: 96px; --s10: 128px;
@@ -48,42 +48,42 @@
 /* Dark palette, defined twice: once for the OS setting, once for the toggle. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #000000;
-    --bg-elev: #141414;
-    --text: #ffffff;
-    --text-2: #c4c4c4;
-    --text-3: #999999;
-    --line: rgba(255, 255, 255, 0.15);
-    --link: #ffffff;
-    --tag-bg: rgba(255, 255, 255, 0.11);
-    --nav-bg: rgba(0, 0, 0, 0.78);
-    --btn-bg: #ffffff;
-    --btn-text: #000000;
-    --btn-hover: #d6d6d6;
-    --ball: #ffffff;
-    --bar: #3a3a3a;
-    --peg: #6b6b6b;
-    --curve: #ffffff;
+    --bg: #171b21;
+    --bg-elev: #20262e;
+    --text: #eef3f7;
+    --text-2: #b7c3ce;
+    --text-3: #8f9daa;
+    --line: rgba(200, 225, 245, 0.14);
+    --link: #8fdcf2;
+    --tag-bg: rgba(200, 225, 245, 0.1);
+    --nav-bg: rgba(23, 27, 33, 0.8);
+    --btn-bg: #8fdcf2;
+    --btn-text: #10202a;
+    --btn-hover: #b9ebf8;
+    --ball: #8fdcf2;
+    --bar: #34424f;
+    --peg: #566573;
+    --curve: #dbe7ef;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #000000;
-  --bg-elev: #141414;
-  --text: #ffffff;
-  --text-2: #c4c4c4;
-  --text-3: #999999;
-  --line: rgba(255, 255, 255, 0.15);
-  --link: #ffffff;
-  --tag-bg: rgba(255, 255, 255, 0.11);
-  --nav-bg: rgba(0, 0, 0, 0.78);
-  --btn-bg: #ffffff;
-  --btn-text: #000000;
-  --btn-hover: #d6d6d6;
-  --ball: #ffffff;
-  --bar: #3a3a3a;
-  --peg: #6b6b6b;
-  --curve: #ffffff;
+  --bg: #171b21;
+  --bg-elev: #20262e;
+  --text: #eef3f7;
+  --text-2: #b7c3ce;
+  --text-3: #8f9daa;
+  --line: rgba(200, 225, 245, 0.14);
+  --link: #8fdcf2;
+  --tag-bg: rgba(200, 225, 245, 0.1);
+  --nav-bg: rgba(23, 27, 33, 0.8);
+  --btn-bg: #8fdcf2;
+  --btn-text: #10202a;
+  --btn-hover: #b9ebf8;
+  --ball: #8fdcf2;
+  --bar: #34424f;
+  --peg: #566573;
+  --curve: #dbe7ef;
   color-scheme: dark;
 }
 

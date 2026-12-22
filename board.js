@@ -73,6 +73,18 @@
       ctx.fill();
     }
 
+    // Pegs light up when a ball hits them and fade until it reaches the next row.
+    ctx.fillStyle = colors.ball;
+    balls.forEach(function (b) {
+      var s = Math.floor(b.t);
+      if (s >= ROWS) return;
+      ctx.globalAlpha = 0.45 * (1 - (b.t - s));
+      ctx.beginPath();
+      ctx.arc(W / 2 + (b.path[s] - s / 2) * cell, pegTop + (s + 0.5) * row, Math.max(5, cell * 0.17), 0, 7);
+      ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+
     // Bars and curve share one scale: the expected peak sits at 78% height,
     // or lower if a bin overshoots so far that it would not fit.
     var n = Math.max(landed, 60), scale = Math.min(barMax * 0.78 / (n * PEAK), barMax / Math.max.apply(null, counts));
