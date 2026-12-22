@@ -35,6 +35,9 @@ window.SITE = {
   // Tip: use a version without your phone number — this site is public.
   cv: null,
 
+  // Set to true to show the Projects section (and its nav link) again.
+  showProjects: false,
+
   /* ── GitHub auto-list ──────────────────────────────────────
    *  Your public repos are fetched from GitHub on page load and shown
    *  at the end of the Projects list — except ones already in `projects` below,

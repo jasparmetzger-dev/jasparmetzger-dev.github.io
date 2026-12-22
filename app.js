@@ -22,7 +22,7 @@
       allRepos: "All repositories",
       boardDrop: "Drop 100 more",
       boardLabel: "Galton board: balls fall through rows of pegs and pile up into a bell curve",
-      description: "mathematics student in Bonn, research assistant at Fraunhofer ITWM. Projects, experience and CV.",
+      description: "mathematics student in Bonn, research assistant at Fraunhofer ITWM. Experience and CV.",
     },
     de: {
       projects: "Projekte",
@@ -37,7 +37,7 @@
       allRepos: "Alle Repositories",
       boardDrop: "100 weitere fallen lassen",
       boardLabel: "Galtonbrett: Kugeln fallen durch Nagelreihen und bilden eine Glockenkurve",
-      description: "Mathematikstudent in Bonn, wissenschaftliche Hilfskraft am Fraunhofer ITWM. Projekte, Erfahrung und Lebenslauf.",
+      description: "Mathematikstudent in Bonn, wissenschaftliche Hilfskraft am Fraunhofer ITWM. Erfahrung und Lebenslauf.",
     },
   };
   var LANGS = Object.keys(UI);
@@ -169,7 +169,8 @@
 
     /* Nav */
     var navItems = (S.sections || []).map(function (s) { return { id: s.id, title: t(s.title) }; })
-      .concat([{ id: "skills", title: ui("skills") }, { id: "projects", title: ui("projects") }, { id: "contact", title: ui("contact") }]);
+      .concat([{ id: "skills", title: ui("skills") }, { id: "projects", title: ui("projects") }, { id: "contact", title: ui("contact") }])
+      .filter(function (n) { return n.id !== "projects" || S.showProjects; });
     $("nav-links").innerHTML = navItems.map(function (n) {
       return '<li><a href="#' + esc(n.id) + '" data-target="' + esc(n.id) + '">' + esc(n.title) + "</a></li>";
     }).join("");
@@ -191,6 +192,7 @@
 
   // Curated projects first, then auto-loaded repos, as one compact list.
   function renderProjects() {
+    if (!S.showProjects) { $("projects").hidden = true; return; }
     var rows = (S.projects || []).map(function (p) {
       return {
         name: t(p.name), url: t(p.demo || p.repo), desc: inline(p.description),
@@ -225,7 +227,7 @@
   }
 
   function loadRepos() {
-    if (!GH.user || !window.fetch) return;
+    if (!S.showProjects || !GH.user || !window.fetch) return;
     var key = "gh-repos:" + GH.user;
     var shown = {};
     (S.projects || []).forEach(function (p) {

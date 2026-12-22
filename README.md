@@ -14,7 +14,9 @@ Personal website — plain HTML/CSS/JS, no build step, served by GitHub Pages.
 | Add a whole new section        | Add `{ id: "awards", title: "Awards", entries: [...] }` to `sections` — it appears in the nav automatically. |
 | Link a CV PDF                  | Drop the PDF in the repo and set `cv: "cv.pdf"`.                     |
 
-### GitHub repos appear automatically
+### Projects section
+
+It is currently switched off. Set `showProjects: true` in `content.js` to bring it back.
 
 The **Projects** list at the bottom of the page is completed live from the GitHub API: after your `projects` entries it shows your public repos that are *not* already listed, skipping forks, archived repos and anything in `github.exclude`. So: push a new public repo and it appears on its own; give it a better description by adding it to `projects`; hide it by adding its name to `exclude` (or archiving it on GitHub). The list is cached in the visitor's browser for an hour and falls back to just your `projects` entries if GitHub can't be reached.
 
