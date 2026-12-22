@@ -44,7 +44,7 @@ Then open http://localhost:8123.
 - `content.js` — your data
 - `app.js` — renders the data (no need to edit)
 - `board.js` — the Galton board in the hero (a real simulation; ball counts are set at the top)
-- `styles.css` — design tokens at the top (colours, spacing, radius); navy by default, plus a light theme
+- `styles.css` — design tokens at the top (colours, spacing, radius); black and white, light & dark mode
 - `fonts/` — self-hosted TeX Gyre Schola (GUST Font License) and Roboto (Apache 2.0)
 - `index.html` — page skeleton
 

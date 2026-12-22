@@ -110,8 +110,7 @@
 
     /* Hero */
     $("brand").textContent = S.name;
-    $("hero-headline").textContent = t(S.headline);
-    $("hero-intro").textContent = t(S.intro);
+    $("page-title").textContent = S.name;
 
     var actions = (S.links || []).map(function (l, i) {
       return link(l.url, esc(t(l.label)), i === 0 ? "btn btn--primary" : "btn btn--secondary");
@@ -323,7 +322,9 @@
 
   /* ── Theme toggle ───────────────────────────────────── */
   $("theme-toggle").addEventListener("click", function () {
-    var next = root.dataset.theme === "light" ? "dark" : "light"; // navy is the default
+    var current = root.dataset.theme ||
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    var next = current === "dark" ? "light" : "dark";
     root.dataset.theme = next;
     localStorage.setItem("theme", next);
   });

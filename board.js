@@ -43,7 +43,7 @@
   }
   function readColors() {
     var s = getComputedStyle(document.documentElement);
-    ["accent", "bar", "peg", "curve"].forEach(function (n) {
+    ["ball", "bar", "peg", "curve"].forEach(function (n) {
       colors[n] = s.getPropertyValue("--" + n).trim();
     });
     draw();
@@ -95,7 +95,7 @@
     }
     ctx.stroke();
 
-    ctx.fillStyle = colors.accent;
+    ctx.fillStyle = colors.ball;
     balls.forEach(function (b) {
       var s = Math.min(ROWS - 1, Math.floor(b.t)), f = Math.min(1, b.t - s);
       var from = b.path[s] - s / 2, to = b.path[s + 1] - (s + 1) / 2;
@@ -151,6 +151,7 @@
   }
   new MutationObserver(function () { readColors(); label(); })
     .observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "lang"] });
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", readColors);
   window.addEventListener("resize", resize);
 
   readColors(); resize(); label(); drop(START);

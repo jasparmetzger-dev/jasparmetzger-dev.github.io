@@ -24,19 +24,6 @@ window.SITE = {
   name: "Jaspar Metzger",
   location: { en: "Bonn, Germany", de: "Bonn" },
 
-  // The big line at the top, and the paragraph under it.
-  headline: { en: "Hi, I’m Jaspar.", de: "Hi, ich bin Jaspar." },
-  intro: {
-    en:
-      "I study maths in Bonn and work in the financial mathematics department at " +
-      "Fraunhofer ITWM. I also read Latin and Ancient Greek, which comes up " +
-      "less often than you’d hope. Muay Thai comes up even less.",
-    de:
-      "Ich studiere Mathe in Bonn und arbeite in der Finanzmathematik am " +
-      "Fraunhofer ITWM. Außerdem kann ich Latein und Altgriechisch, was seltener " +
-      "gefragt ist als erhofft. Muay Thai noch seltener.",
-  },
-
   links: [
     { label: "GitHub", url: "https://github.com/jasparmetzger-dev" },
     { label: { en: "Email", de: "E-Mail" }, url: "mailto:jaspar.metzger@web.de" },
