@@ -43,7 +43,7 @@
   }
   function readColors() {
     var s = getComputedStyle(document.documentElement);
-    ["accent", "bar", "bar-mid", "peg", "curve"].forEach(function (n) {
+    ["accent", "bar", "peg", "curve"].forEach(function (n) {
       colors[n] = s.getPropertyValue("--" + n).trim();
     });
     draw();
@@ -79,7 +79,7 @@
     for (i = 0; i < BINS; i++) {
       var h = Math.min(barMax, counts[i] * scale);
       if (h < 1) continue;
-      ctx.fillStyle = i === ROWS / 2 ? colors["bar-mid"] : colors.bar;
+      ctx.fillStyle = colors.bar;
       block(i * cell + cell * 0.07, H - h, cell * 0.86, h, 10);
     }
 

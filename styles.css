@@ -1,7 +1,8 @@
 /*
  * Design notes
- * - Inspired by Optiver's site: deep navy, blue panels with large radii, a light
- *   Century-style serif for headings, one orange-red accent. No gradients.
+ * - Inspired by Optiver's site: deep navy, one panel blue with large radii, a
+ *   light Century-style serif for headings. The orange-red accent is only used
+ *   for the falling balls. No gradients.
  * - Fonts are self-hosted in fonts/ (no requests to Google Fonts).
  * - Navy is the default; the toggle switches to a pale blue light theme.
  */
@@ -19,7 +20,6 @@
   --line: rgba(255, 255, 255, 0.13);
   --link: #b3cfe3;
   --accent: #ff3300;
-  --steel: #2c4867;
   --tag-bg: rgba(255, 255, 255, 0.1);
   --nav-bg: rgba(2, 17, 41, 0.78);
   --btn-bg: #ffffff;
@@ -28,7 +28,6 @@
 
   /* Galton board */
   --bar: #1b3a68;
-  --bar-mid: #3c5b7c;
   --peg: #4a6788;
   --curve: #b3cfe3;
 
@@ -55,14 +54,12 @@
   --text-3: #586d87;
   --line: rgba(1, 23, 53, 0.13);
   --link: #1d4f86;
-  --steel: #d5e3ee;
   --tag-bg: rgba(1, 23, 53, 0.07);
   --nav-bg: rgba(237, 243, 248, 0.82);
   --btn-bg: #011735;
   --btn-text: #ffffff;
   --btn-hover: #1b3a68;
   --bar: #b3cfe3;
-  --bar-mid: #86aeca;
   --peg: #9db6cb;
   --curve: #011735;
   color-scheme: light;
@@ -170,14 +167,6 @@ svg { flex: none; }
   background: var(--bg-elev);
   border-radius: var(--radius);
 }
-.card--steel { background: var(--steel); }
-.card--steel .proj__meta { color: var(--text-2); }
-/* The pale panel keeps dark text in both themes. */
-.card--pale {
-  background: #b3cfe3;
-  --text: #011735; --text-2: #26405f; --text-3: #26405f; --tag-bg: rgba(255, 255, 255, 0.5);
-  color: var(--text);
-}
 
 /* ── Projects: compact list ───────────────────────────── */
 .section--compact { padding-top: var(--s7); }
@@ -206,7 +195,6 @@ svg { flex: none; }
   stroke-linecap: round; stroke-linejoin: round; color: var(--text-3);
   transition: transform 0.3s var(--ease), color 0.3s var(--ease);
 }
-.lang-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; }
 
 .tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .tag {
@@ -240,7 +228,7 @@ svg { flex: none; }
 .points li { position: relative; padding-left: 16px; color: var(--text-2); font-size: 15px; line-height: 1.47; }
 .points li::before {
   content: ""; position: absolute; left: 3px; top: 0.68em;
-  width: 4px; height: 4px; border-radius: 50%; background: var(--accent);
+  width: 4px; height: 4px; border-radius: 50%; background: var(--text-3);
 }
 
 /* ── Language switch (segmented control) ──────────────── */
@@ -261,20 +249,17 @@ svg { flex: none; }
 }
 .skill .tag { font-size: 14px; padding: 6px 14px; color: var(--text); }
 
-/* ── Footer ───────────────────────────────────────────── */
-.footer { margin-top: var(--s7); }
+/* ── Contact ──────────────────────────────────────────── */
+.footer { padding-top: var(--s8); padding-bottom: var(--s6); }
 .footer__panel {
-  display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: var(--s6);
-  padding: var(--s8) var(--s7) var(--s7); border-radius: var(--radius);
-  background: var(--accent); color: #011735;
+  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: var(--s4) var(--s7);
+  padding-top: var(--s7); border-top: 1px solid var(--line);
 }
-.footer__title { font: 400 clamp(40px, 7vw, 72px)/1.05 var(--font-display); letter-spacing: -0.02em; }
+.footer__title { font: 400 clamp(26px, 3vw, 32px)/1.1 var(--font-display); }
 .footer__links { display: flex; flex-wrap: wrap; gap: var(--s3) var(--s6); }
-.footer__link { display: inline-flex; align-items: center; gap: 6px; font-size: 20px; font-weight: 700; color: inherit; }
-.footer__link .arrow { color: currentColor; }
-.footer__link:hover .arrow { transform: translate(2px, -2px); }
-.footer__panel :focus-visible { outline-color: #011735; }
-.footer__meta { padding: var(--s5) 0 var(--s6); font-size: 13px; color: var(--text-3); }
+.footer__link { display: inline-flex; align-items: center; gap: 6px; font-size: 17px; }
+.footer__link:hover .arrow { transform: translate(2px, -2px); color: currentColor; }
+.footer__meta { margin-top: var(--s7); font-size: 13px; color: var(--text-3); }
 
 /* ── Motion ───────────────────────────────────────────── */
 .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); }
@@ -296,7 +281,6 @@ svg { flex: none; }
   .hero__intro { font-size: 17px; }
   .section { padding: var(--s7) 0; }
   .skills { grid-template-columns: 1fr; padding: var(--s6) var(--s5); }
-  .footer__panel { padding: var(--s7) var(--s5) var(--s6); }
   .proj-list { display: block; }
   .proj { grid-template-columns: 1fr; gap: 2px; }
   .proj__desc { white-space: normal; }
@@ -319,11 +303,10 @@ svg { flex: none; }
 /* ── Print: a clean one-column CV ─────────────────────── */
 @media print {
   .nav, .hero__actions, .board, .footer__panel, .skip { display: none !important; }
-  :root, :root[data-theme="light"], .card--pale {
-    --bg: #fff; --bg-elev: #fff; --steel: #fff; --text: #000; --text-2: #333; --text-3: #555;
+  :root, :root[data-theme="light"] {
+    --bg: #fff; --bg-elev: #fff; --text: #000; --text-2: #333; --text-3: #555;
     --link: #000; --line: #ccc; --tag-bg: #eee;
   }
-  .card--pale { background: #fff; }
   body { background: #fff; color: #000; font-size: 11pt; }
   .reveal { opacity: 1; transform: none; }
   .hero, .section { padding: 12pt 0; }

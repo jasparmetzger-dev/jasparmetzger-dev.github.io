@@ -13,7 +13,6 @@
       projects: "Projects",
       skills: "Skills",
       contact: "Contact",
-      contactTitle: "Get in touch.",
       cv: "Download CV",
       present: "Present",
       skip: "Skip to content",
@@ -29,7 +28,6 @@
       projects: "Projekte",
       skills: "Kenntnisse",
       contact: "Kontakt",
-      contactTitle: "Schreib mir.",
       cv: "Lebenslauf herunterladen",
       present: "heute",
       skip: "Zum Inhalt springen",
@@ -179,7 +177,7 @@
 
     /* Footer */
     $("footer-links").innerHTML = (S.links || []).map(function (l) {
-      return link(l.url, esc(t(l.label)) + ARROW, "footer__link");
+      return link(l.url, esc(/^mailto:/.test(t(l.url)) ? t(l.url).slice(7) : t(l.label)) + ARROW, "footer__link");
     }).join("");
     $("footer-meta").textContent =
       "© " + new Date().getFullYear() + " " + S.name + (S.location ? " · " + t(S.location) : "");
@@ -191,11 +189,6 @@
   /* ── GitHub auto-list ───────────────────────────────── */
   var GH = S.github || {};
   var repos = null; // filled by loadRepos()
-  var LANG_COLORS = {
-    Python: "#3572A5", Go: "#00ADD8", Java: "#b07219", JavaScript: "#f1e05a", TypeScript: "#3178c6",
-    C: "#555555", "C++": "#f34b7d", HTML: "#e34c26", CSS: "#563d7c", Shell: "#89e051",
-    TeX: "#3D6117", Rust: "#dea584", "Jupyter Notebook": "#DA5B0B",
-  };
 
   // Curated projects first, then auto-loaded repos, as one compact list.
   function renderProjects() {
@@ -207,7 +200,7 @@
     }).concat((repos || []).map(function (r) {
       return {
         name: r.name, url: r.url, desc: r.description ? esc(r.description) : "",
-        meta: r.language || "", color: LANG_COLORS[r.language],
+        meta: r.language || "",
       };
     }));
 
@@ -225,7 +218,6 @@
           '<p class="proj__desc">' + r.desc + "</p>" +
           (r.meta
             ? '<span class="proj__meta">' +
-                (r.color ? '<i class="lang-dot" style="background:' + r.color + '"></i>' : "") +
                 esc(r.meta) + "</span>"
             : "") +
         "</li>"
