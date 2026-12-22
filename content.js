@@ -22,26 +22,19 @@
 
 window.SITE = {
   name: "Jaspar Metzger",
-  role: {
-    en: "Mathematics student · Research assistant at Fraunhofer ITWM",
-    de: "Mathematikstudent · Wissenschaftliche Hilfskraft am Fraunhofer ITWM",
-  },
   location: { en: "Bonn, Germany", de: "Bonn" },
 
-  // Large hero line. Keep it short.
-  headline: {
-    en: "Mathematics, code, and the models in between.",
-    de: "Mathematik, Code und die Modelle dazwischen.",
-  },
+  // The big line at the top, and the paragraph under it.
+  headline: { en: "Hi, I’m Jaspar.", de: "Hi, ich bin Jaspar." },
   intro: {
     en:
-      "I study mathematics with a minor in computer science at the University of Bonn " +
-      "and work on financial mathematics at Fraunhofer ITWM. I like building things " +
-      "from first principles — tensor libraries, backends, and statistical models.",
+      "I study maths in Bonn and work in the financial mathematics department at " +
+      "Fraunhofer ITWM. I also read Latin and Ancient Greek, which comes up " +
+      "less often than you’d hope. Muay Thai comes up even less.",
     de:
-      "Ich studiere Mathematik mit Nebenfach Informatik an der Universität Bonn " +
-      "und arbeite in der Finanzmathematik am Fraunhofer ITWM. Am liebsten baue ich " +
-      "Dinge von Grund auf — Tensor-Bibliotheken, Backends und statistische Modelle.",
+      "Ich studiere Mathe in Bonn und arbeite in der Finanzmathematik am " +
+      "Fraunhofer ITWM. Außerdem kann ich Latein und Altgriechisch, was seltener " +
+      "gefragt ist als erhofft. Muay Thai noch seltener.",
   },
 
   links: [

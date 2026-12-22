@@ -21,6 +21,8 @@
       lang: "Language",
       months: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
       allRepos: "All repositories",
+      boardDrop: "Drop 100 more",
+      boardLabel: "Galton board: balls fall through rows of pegs and pile up into a bell curve",
       description: "mathematics student in Bonn, research assistant at Fraunhofer ITWM. Projects, experience and CV.",
     },
     de: {
@@ -35,6 +37,8 @@
       lang: "Sprache",
       months: ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"],
       allRepos: "Alle Repositories",
+      boardDrop: "100 weitere fallen lassen",
+      boardLabel: "Galtonbrett: Kugeln fallen durch Nagelreihen und bilden eine Glockenkurve",
       description: "Mathematikstudent in Bonn, wissenschaftliche Hilfskraft am Fraunhofer ITWM. Projekte, Erfahrung und Lebenslauf.",
     },
   };
@@ -108,8 +112,6 @@
 
     /* Hero */
     $("brand").textContent = S.name;
-    $("hero-role").textContent = t(S.role);
-    $("hero-name").textContent = S.name;
     $("hero-headline").textContent = t(S.headline);
     $("hero-intro").textContent = t(S.intro);
 
@@ -329,16 +331,8 @@
 
   /* ── Theme toggle ───────────────────────────────────── */
   $("theme-toggle").addEventListener("click", function () {
-    var current = root.dataset.theme ||
-      (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-    var next = current === "dark" ? "light" : "dark";
+    var next = root.dataset.theme === "light" ? "dark" : "light"; // navy is the default
     root.dataset.theme = next;
     localStorage.setItem("theme", next);
   });
-
-  /* ── Nav border on scroll ───────────────────────────── */
-  var nav = $("nav");
-  var onScroll = function () { nav.classList.toggle("nav--scrolled", window.scrollY > 8); };
-  onScroll();
-  window.addEventListener("scroll", onScroll, { passive: true });
 })();

@@ -5,10 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Jaspar Metzger</title>
   <meta name="description" content="Jaspar Metzger — mathematics student in Bonn, research assistant at Fraunhofer ITWM. Projects, experience and CV.">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d1d1f'/%3E%3Ctext x='32' y='42' font-family='system-ui,sans-serif' font-size='28' font-weight='600' fill='white' text-anchor='middle'%3EJM%3C/text%3E%3C/svg%3E">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#021129">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23021129'/%3E%3Ctext x='32' y='42' font-family='system-ui,sans-serif' font-size='28' font-weight='600' fill='white' text-anchor='middle'%3EJM%3C/text%3E%3C/svg%3E">
   <script>
     // Cache-busting without manual version numbers: GitHub Pages stamps every
     // file with the deploy time, so the HTML's Last-Modified date changes on
@@ -49,11 +48,16 @@
   <main id="main">
     <section class="hero" id="top">
       <div class="wrap">
-        <p class="eyebrow" id="hero-role"></p>
-        <h1 class="hero__title" id="hero-name"></h1>
-        <p class="hero__headline" id="hero-headline"></p>
+        <h1 class="hero__title" id="hero-headline"></h1>
         <p class="hero__intro" id="hero-intro"></p>
         <div class="hero__actions" id="hero-actions"></div>
+        <figure class="board">
+          <canvas id="board" role="img" data-i18n-label="boardLabel"></canvas>
+          <figcaption class="board__bar">
+            <span id="board-stats"></span>
+            <button class="btn btn--small" id="board-drop" type="button" data-i18n="boardDrop">Drop 100 more</button>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
@@ -64,7 +68,7 @@
         <header class="section__head">
           <h2 id="skills-title" data-i18n="skills">Skills</h2>
         </header>
-        <div class="skills" id="skills-grid"></div>
+        <div class="card card--pale skills" id="skills-grid"></div>
       </div>
     </section>
 
@@ -74,17 +78,17 @@
           <h2 id="projects-title" data-i18n="projects">Projects</h2>
           <a class="textlink" id="repos-all" target="_blank" rel="noopener"></a>
         </header>
-        <ul class="card proj-list" id="project-list"></ul>
+        <ul class="card card--steel proj-list" id="project-list"></ul>
       </div>
     </section>
   </main>
 
-  <footer class="footer" id="contact">
-    <div class="wrap">
+  <footer class="footer wrap" id="contact">
+    <div class="footer__panel">
       <h2 class="footer__title" data-i18n="contactTitle">Get in touch.</h2>
       <div class="footer__links" id="footer-links"></div>
-      <p class="footer__meta" id="footer-meta"></p>
     </div>
+    <p class="footer__meta" id="footer-meta"></p>
   </footer>
 
   <noscript><p class="wrap">This site needs JavaScript to render its content.</p></noscript>
@@ -92,6 +96,7 @@
   <script>
     asset('<script src="content.js?v"><\/script>');
     asset('<script src="app.js?v"><\/script>');
+    asset('<script src="board.js?v"><\/script>');
   </script>
 </body>
 </html>
